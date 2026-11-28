@@ -56,6 +56,25 @@ def cmd_build(args):
 
     asm_file = f"{os.path.splitext(src_file)[0]}.s"
 
+    # Pre-flight: reject a defined-but-never-called [: main]. This runs before
+    # EITHER compiler path, so the native bootstrap compiler (which accepts it
+    # silently) can't bypass the guard. Library mode is exempt.
+    if fmt == "exe":
+        try:
+            from aic_codegen import Analyzer, tokenize, parse, read_source_with_imports
+            _src = read_source_with_imports(src_file)
+            _toks, _lines = tokenize(_src)
+            _nodes = []
+            while _toks:
+                _nodes.append(parse(_toks, _lines))
+            Analyzer().analyze(_nodes, executable=True)
+        except Exception as _e:
+            msg = str(_e)
+            if "defined but never called" in msg:
+                print(f"[ERR] {msg}")
+                sys.exit(1)
+            # other parse/analysis errors are reported by the compiler path below
+
     # 1. Compile to assembly. Prefer the native self-hosted compiler
     #    (aic.exe on Windows / aic.elf on Linux); if it is missing or
     #    crashes (stale/corrupt artifact), fall back to the Python host
@@ -81,7 +100,8 @@ def cmd_build(args):
         # backend, so --arch arm64 always goes through the Python host codegen.
         from aic_codegen_arm64 import compile_file_arm64
         try:
-            compile_file_arm64(src_file, asm_file, macos_prefix=macos)
+            compile_file_arm64(src_file, asm_file, macos_prefix=macos,
+                               shared_library=(fmt == "shared"))
         except Exception as e:
             print(f"[ERR] Host compilation failed: {e}")
             sys.exit(1)
@@ -104,7 +124,8 @@ def cmd_build(args):
     if not native_ok:
         from aic_codegen import compile_file
         try:
-            compile_file(src_file, asm_file, bridge_file=os.path.abspath(_bridge), opt_level=opt_level)
+            compile_file(src_file, asm_file, bridge_file=os.path.abspath(_bridge),
+                         opt_level=opt_level, shared_library=(fmt == "shared"))
         except Exception as e:
             print(f"[ERR] Host compilation failed: {e}")
             sys.exit(1)
@@ -127,7 +148,7 @@ def cmd_build(args):
             while toks:
                 nodes.append(parse(toks, lines))
             an = Analyzer()
-            an.analyze(nodes)
+            an.analyze(nodes, executable=False)
             exports = [f.name for f in an.functions.values()]
             macho.build_dylib(asm_content, out_file, export_names=exports,
                               runtime_asm=MACOS_RUNTIME_ASM)

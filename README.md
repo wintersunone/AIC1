@@ -266,6 +266,17 @@ python3 benchmarks/model_bench/eval_agent_zero.py --iters 5
 ```
 Progression: **0.33%** (stock prompt, single shot) -> **40.0%** (parity prompt, single shot) -> **63.3%** (parity prompt + 5-iteration reflection).
 
+**Held-out results — 50 unseen tasks** (never used for prompt tuning; `benchmarks/model_bench/heldout_tasks.py`, IDs 101–150, expected outputs computed by Python references):
+
+| Cell | pass@1 | 95% Wilson CI | silent wrong |
+| :--- | ---: | :--- | ---: |
+| AIC single shot | **70.0% (35/50)** | 56.2–80.9% | **0** |
+| Agent Zero (5 retries) | **94.0% (47/50)** | 83.8–97.9% | **0** |
+| C | **100.0% (50/50)** | 92.9–100.0% | 0 |
+| Python | **98.0% (49/50)** | 89.5–99.6% | 1 |
+
+Raw records: `benchmarks/model_bench/results_heldout_final.jsonl`. Note: AIC's single-shot failures are mostly *silent wrong output* rather than compile errors, which is why the reflection loop adds ~24 points while compiler hints alone add almost nothing.
+
 **Token cost, measured** (`benchmarks/model_bench/measure_tokens.py`, tiktoken `cl100k_base`; `o200k_base` gives the same ratios):
 
 | Tier | AIC | C | Python | AIC/C | AIC/Py |
@@ -313,10 +324,10 @@ AIC's current performance profile represents an intentional architectural balanc
 | **Compiler Codebase Size** | ~15,000,000 lines of C++ | **~2,300 lines of pure AIC** |
 | **Self-Compilation Speed** | Minutes to hours | **0.027 seconds (27 milliseconds!)** |
 | **External Dependencies** | Binutils, GNU as, ld, glibc, libc++ | **Zero** (direct PE/ELF binary emitters) |
-| **Register Allocation** | Multi-pass Chaitin-Briggs graph coloring | Direct stack frame slots (`-8(%rbp)`, etc.) |
+| **Register Allocation** | Multi-pass Chaitin-Briggs graph coloring | Single-pass linear scan (`-O1`): hot locals in `%rbx`/`%r12`–`%r15`, overflow spilled to stack slots |
 | **Predictability for AI** | Opaque heuristic optimization passes | **1-to-1 deterministic correspondence** |
 
-Because AIC is a low-level systems language with 64-bit integer words, direct pointer math, and zero-cost records, it possesses the **exact same theoretical performance ceiling as C**. The current 2x–4x margin is purely due to GCC's multi-pass register coloring (keeping variables in registers vs. stack frames). Closing this margin requires only a register-coloring pass in the compiler—the language itself imposes no architectural performance ceiling.
+Because AIC is a low-level systems language with 64-bit integer words, direct pointer math, and zero-cost records, it shares C's theoretical performance ceiling. The linear-scan allocator (`-O1`) already removes the stack round-trips for hot locals; the remaining **2.4x–5.5x vs GCC `-O2`** comes from the expression `push`/`pop` operand stack, not from variable allocation. `-O0` still uses plain stack slots — that is the `-O1`-off baseline, not the current optimized path.
 
 ---
 

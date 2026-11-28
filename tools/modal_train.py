@@ -98,9 +98,12 @@ def build_modal_app():
 
         path = f"/root/corpus/sft_{language}.jsonl"
         rows = [json.loads(l) for l in open(path)]
+        if len(rows) < data_budget:
+            # Equal-data rule: every language must train on the SAME count,
+            # otherwise the comparison is not apples-to-apples.
+            return {"language": language,
+                    "error": f"corpus has {len(rows)} records, budget is {data_budget}"}
         rows = rows[:data_budget]
-        if not rows:
-            return {"language": language, "error": "empty corpus slice"}
 
         text_key = {"aic": "aic", "c": "c", "python": "py"}[language]
         with open("/tmp/train.jsonl", "w") as f:

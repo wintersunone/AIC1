@@ -230,7 +230,7 @@ def _kind(t):
 
 class FnInfo:
     __slots__ = ("name", "params", "param_types", "ret_type", "body_stmts",
-                 "label", "declared", "slots", "types")
+                 "label", "declared", "slots", "types", "def_line")
     def __init__(self, name, params, param_types, ret_type, body_stmts, line):
         self.name = name
         self.params = params
@@ -241,6 +241,7 @@ class FnInfo:
         self.declared = None   # set, filled in during analysis
         self.slots = None      # name -> slot index, filled in during analysis
         self.types = None      # name -> "int"/"str", filled in during analysis (seeded from param_types)
+        self.def_line = line   # line of the definition header
 
 
 # --- Pass 1 + 2: registration & static analysis --------------------------
@@ -829,7 +830,38 @@ class Analyzer:
             return INT
 
     # ---- driver -------------------------------------------------------------
-    def analyze(self, program_nodes):
+    @staticmethod
+    def _main_called(stmts):
+        """True if a 0-arg symbol 'main' is invoked anywhere in stmts."""
+        def walk(n):
+            if not isinstance(n, list) or not n:
+                return False
+            if _op_name(n[0]) == "main" and len(n) == 1:
+                return True
+            return any(walk(c) for c in n[1:])
+        return any(walk(st) for st in stmts)
+
+    def check_main_entry(self, main_stmts):
+        """Reject a defined-but-never-called [: main] in executable mode.
+
+        AIC runs top-level statements; a function named main is not an entry
+        point. 70/100 AI-generated candidates hit this and printed nothing.
+        """
+        fn = self.functions.get("main")
+        if fn is None:
+            return
+        if fn.params:
+            return                      # a parameterised main is just a function
+        if self._main_called(main_stmts):
+            return
+        raise CodegenError(
+            f"Line {fn.def_line}: "
+            f"Function 'main' defined but never called; AIC executes top-level "
+            f"statements directly (call [main] at top level or remove the "
+            f"[: main] wrapper)."
+        )
+
+    def analyze(self, program_nodes, executable=True):
         main_stmts = self.register(program_nodes)
 
         for n in main_stmts:
@@ -856,6 +888,9 @@ class Analyzer:
             fn.slots = {name: i for i, name in enumerate(fn.params)}
             for i, name in enumerate(extra):
                 fn.slots[name] = len(fn.params) + i
+
+        if executable:
+            self.check_main_entry(main_stmts)
 
         return main_stmts, main_slots, main_types
 
@@ -1900,7 +1935,8 @@ def read_source_with_imports(src_path, visited=None):
     return pattern.sub(replacer, source)
 
 
-def compile_file(src_path, asm_path, bridge_file=None, opt_level=False):
+def compile_file(src_path, asm_path, bridge_file=None, opt_level=False,
+                 shared_library=False):
     source = read_source_with_imports(src_path)
     tokens, lines = tokenize(source)
     program_nodes = []
@@ -1908,7 +1944,8 @@ def compile_file(src_path, asm_path, bridge_file=None, opt_level=False):
         program_nodes.append(parse(tokens, lines))
 
     analyzer = Analyzer()
-    main_stmts, main_slots, main_types = analyzer.analyze(program_nodes)
+    main_stmts, main_slots, main_types = analyzer.analyze(
+        program_nodes, executable=not shared_library)
     cg = Codegen(analyzer.functions, analyzer)
     cg.opt_enabled = opt_level
     asm = cg.build(main_stmts, main_slots, main_types, bridge_file=bridge_file)

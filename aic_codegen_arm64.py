@@ -955,14 +955,16 @@ aic_arena_ptr:
         return s
 
 
-def compile_file_arm64(src_path, asm_path, macos_prefix=False):
+def compile_file_arm64(src_path, asm_path, macos_prefix=False,
+                       shared_library=False):
     source = read_source_with_imports(src_path)
     tokens, lines = tokenize(source)
     nodes = []
     while tokens:
         nodes.append(parse(tokens, lines))
     analyzer = Analyzer()
-    main_stmts, main_slots, main_types = analyzer.analyze(nodes)
+    main_stmts, main_slots, main_types = analyzer.analyze(
+        nodes, executable=not shared_library)
     cg = ArmCodegen(analyzer.functions, analyzer)
     asm = cg.build(main_stmts, main_slots, main_types, macos_prefix=macos_prefix)
     with open(asm_path, "w", encoding="utf-8", newline="\n") as f:

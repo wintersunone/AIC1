@@ -33,6 +33,7 @@ sys.path.insert(0, REPO)
 import harness  # noqa: E402
 from tasks import TASKS as TUNED, AIC_SYSTEM, AIC_SPEC_CONTEXT  # noqa: E402
 from heldout_tasks import TASKS as HELDOUT  # noqa: E402
+from synth_tasks import SYNTH, build as build_synth, assert_no_overlap_with_heldout  # noqa: E402
 
 SYSTEM = AIC_SYSTEM + "\n" + AIC_SPEC_CONTEXT
 SFT_AIC = os.path.join(REPO, "corpus", "sft_aic.jsonl")
@@ -121,6 +122,10 @@ def main():
     ap.add_argument("--max-iters", type=int, default=5)
     ap.add_argument("--model", default=harness.MODEL)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--synth", action="store_true",
+                    help="also draw from the procedural synthetic task pool")
+    ap.add_argument("--skip-done", action="store_true",
+                    help="skip tasks that already have a verified AIC record")
     args = ap.parse_args()
 
     # STRICT SEPARATION: training data comes from the tuned set only; the
@@ -128,7 +133,13 @@ def main():
     held_specs = {t["spec"] for t in HELDOUT}
     overlapping = [t for t in TUNED if t["spec"] in held_specs]
     assert not overlapping, f"tuned/held-out overlap: {len(overlapping)}"
-    tasks = TUNED[: args.n]
+    build_synth()
+    assert_no_overlap_with_heldout()
+    # tuned canonical tasks first, then procedural synthetic tasks
+    tasks = list(TUNED)
+    if args.synth:
+        tasks += list(SYNTH)
+    tasks = tasks[: args.n]
 
     os.makedirs(os.path.join(REPO, "corpus"), exist_ok=True)
     for p in (SFT_AIC, SFT_C, SFT_PY, REPAIRS):
@@ -136,6 +147,7 @@ def main():
             open(p, "w").close()
 
     seen_aic = existing_keys(SFT_AIC)
+    done_aic = {k[0] for k in seen_aic}
     seen_c = existing_keys(SFT_C)
     seen_py = existing_keys(SFT_PY)
 
@@ -143,6 +155,8 @@ def main():
     t0 = time.perf_counter()
 
     for task in tasks:
+        if args.skip_done and task["task_id"] in done_aic:
+            continue
         # --- AIC with reflection
         code, repairs = gen_aic_with_repair(task, args.model, args.max_iters)
         if code:
