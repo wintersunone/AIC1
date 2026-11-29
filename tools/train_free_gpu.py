@@ -6,25 +6,17 @@ Same experiment as tools/modal_train.py, retargeted to Turing hardware:
 
   * 4-bit NF4 QLoRA (`load_in_4bit`, double quant, fp16 compute) so a 7B model
     fits ~8-10 GB peak on a 16 GB T4.
-  * `fp16=True`, never `bf16` - T4 (Turing, sm_75) has no native bf16.
+  * `fp16=False, bf16=False` in SFTConfig (disables PyTorch GradScaler so
+    Turing GPUs never hit BFloat16 unscale errors) while keeping frozen weights
+    in float16/NF4 and trainable LoRA adapters in float32.
   * batch 1 / grad-accum 8 / gradient checkpointing / max_length 1024.
   * Evaluation is REAL: candidates are compiled and executed through
     benchmarks/model_bench/harness.py SCORE[lang] against heldout_tasks.py,
     with the same uses_file / fixed_stdin setup eval_heldout.py uses.
-
-Quick start in a fresh Colab/Kaggle notebook:
-    !pip install -q bitsandbytes peft trl accelerate datasets
-    !git clone https://github.com/wintersunone/AIC1 && cd AIC1
-    !python3 tools/train_free_gpu.py --data-budget 100
-
-Local sanity check (no torch / bitsandbytes needed):
-    python3 tools/train_free_gpu.py --check
-
-ponytail: torch/transformers/peft/trl/bitsandbytes are imported lazily inside
-the training and eval paths, so --check runs on a plain Python 3.8+ install.
 """
 
 import argparse
+import gc
 import json
 import math
 import os
@@ -35,9 +27,6 @@ TOOLS = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(TOOLS)
 sys.path.insert(0, TOOLS)
 
-# Reuse the exact prompts / corpus map / text-key mapping from modal_train so
-# train and eval wording cannot drift apart. Importing this module is safe
-# without modal installed (it guards the modal app behind try/except).
 from modal_train import (  # noqa: E402
     CORPUS, SYSTEM_PROMPT, TEXT_KEY, USER_TEMPLATE,
 )
@@ -97,7 +86,6 @@ def check():
             print("[ERR] " + p)
         return 1
 
-    # The non-trivial math needs one runnable assertion.
     lo, hi = wilson(35, 50)
     assert abs(lo - 0.5622) < 1e-3 and abs(hi - 0.8090) < 1e-3, (lo, hi)
     assert wilson(0, 0) == (0.0, 0.0)
@@ -127,6 +115,24 @@ def _which(binary):
     return which(binary)
 
 
+def _load_4bit_model(AutoModelForCausalLM, model_name, bnb, torch):
+    try:
+        model = AutoModelForCausalLM.from_pretrained(
+            model_name, quantization_config=bnb, device_map="auto",
+            dtype=torch.float16, trust_remote_code=True)
+    except TypeError:
+        model = AutoModelForCausalLM.from_pretrained(
+            model_name, quantization_config=bnb, device_map="auto",
+            torch_dtype=torch.float16, trust_remote_code=True)
+    for p in model.parameters():
+        if p.dtype == torch.bfloat16:
+            p.data = p.data.to(torch.float16)
+    for b in model.buffers():
+        if b.dtype == torch.bfloat16:
+            b.data = b.data.to(torch.float16)
+    return model
+
+
 # ------------------------------------------------------------ training path
 def _load_rows(language, data_budget):
     path = CORPUS[language]
@@ -143,7 +149,7 @@ def train_one(language, data_budget, model_name, out_dir):
     import torch
     from datasets import load_dataset
     from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
-    from peft import LoraConfig, prepare_model_for_kbit_training
+    from peft import LoraConfig, get_peft_model
     from trl import SFTConfig, SFTTrainer
 
     rows = _load_rows(language, data_budget)
@@ -166,23 +172,40 @@ def train_one(language, data_budget, model_name, out_dir):
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
 
-    # 4-bit NF4: the only way a 7B fits a 16 GB T4 with optimizer + activations.
     bnb = BitsAndBytesConfig(
         load_in_4bit=True,
         bnb_4bit_quant_type="nf4",
         bnb_4bit_compute_dtype=torch.float16,
         bnb_4bit_use_double_quant=True,
     )
-    model = AutoModelForCausalLM.from_pretrained(
-        model_name, quantization_config=bnb, device_map="auto",
-        torch_dtype=torch.float16, trust_remote_code=True)
-    model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
+    model = _load_4bit_model(AutoModelForCausalLM, model_name, bnb, torch)
+    model.config.use_cache = False
+    try:
+        model.gradient_checkpointing_enable(
+            gradient_checkpointing_kwargs={"use_reentrant": False})
+    except TypeError:
+        model.gradient_checkpointing_enable()
+    model.enable_input_require_grads()
 
     peft_config = LoraConfig(
         r=LORA_R, lora_alpha=LORA_ALPHA, lora_dropout=0.05,
         target_modules=["q_proj", "k_proj", "v_proj", "o_proj",
                         "gate_proj", "up_proj", "down_proj"],
         bias="none", task_type="CAUSAL_LM")
+    model = get_peft_model(model, peft_config)
+
+    for p in model.parameters():
+        if p.requires_grad:
+            p.data = p.data.to(torch.float32)
+        elif p.dtype == torch.bfloat16:
+            p.data = p.data.to(torch.float16)
+    for b in model.buffers():
+        if b.dtype == torch.bfloat16:
+            b.data = b.data.to(torch.float16)
+
+    all_dtypes = sorted({str(p.dtype) for p in model.parameters()})
+    tr_dtypes = sorted({str(p.dtype) for p in model.parameters() if p.requires_grad})
+    print("[INFO] param dtypes=%s  trainable dtypes=%s" % (all_dtypes, tr_dtypes))
 
     adapter_dir = os.path.join(out_dir, "%s_%d" % (language, data_budget))
     cfg_kwargs = dict(
@@ -197,19 +220,23 @@ def train_one(language, data_budget, model_name, out_dir):
         save_strategy="epoch",
         report_to="none",
         packing=False,
-        fp16=True,              # T4: fp16 only, never bf16
+        fp16=False,             # Disable GradScaler; 4-bit compute stays fp16
+        bf16=False,             # T4 has no native bf16
     )
-    # trl renamed max_seq_length -> max_length; accept whichever exists.
     try:
         cfg = SFTConfig(max_length=MAX_LEN, **cfg_kwargs)
     except TypeError:
         cfg = SFTConfig(max_seq_length=MAX_LEN, **cfg_kwargs)
 
     trainer = SFTTrainer(model=model, args=cfg, train_dataset=raw,
-                          processing_class=tok, peft_config=peft_config)
+                         processing_class=tok)
     trainer.train()
     trainer.model.save_pretrained(adapter_dir)
     tok.save_pretrained(adapter_dir)
+
+    del trainer, model
+    gc.collect()
+    torch.cuda.empty_cache()
     return {"language": language, "examples": len(rows), "adapter": adapter_dir}
 
 
@@ -235,27 +262,37 @@ def evaluate(language, data_budget, model_name, out_dir):
         bnb_4bit_compute_dtype=torch.float16,
         bnb_4bit_use_double_quant=True,
     )
-    base = AutoModelForCausalLM.from_pretrained(
-        model_name, quantization_config=bnb, device_map="auto",
-        torch_dtype=torch.float16, trust_remote_code=True)
+    base = _load_4bit_model(AutoModelForCausalLM, model_name, bnb, torch)
     model = PeftModel.from_pretrained(base, adapter_dir)
     model.eval()
     device = next(model.parameters()).device
 
     results = []
-    for t in TASKS:
+    for idx, t in enumerate(TASKS, 1):
         msg = [{"role": "system", "content": SYSTEM_PROMPT[language]},
                {"role": "user",
                 "content": USER_TEMPLATE.format(spec=t["spec"], lang=language)}]
-        ids = tok.apply_chat_template(
-            msg, return_tensors="pt", add_generation_prompt=True).to(device)
+        try:
+            enc = tok.apply_chat_template(
+                msg, return_tensors="pt", add_generation_prompt=True,
+                return_dict=True)
+        except TypeError:
+            enc = tok.apply_chat_template(
+                msg, return_tensors="pt", add_generation_prompt=True)
+
+        if isinstance(enc, torch.Tensor):
+            inputs = {"input_ids": enc.to(device)}
+        else:
+            inputs = {k: v.to(device) for k, v in enc.items()}
+        in_len = inputs["input_ids"].shape[1]
+
         with torch.no_grad():
-            out = model.generate(ids, max_new_tokens=512, do_sample=False)
-        text = tok.decode(out[0][ids.shape[1]:], skip_special_tokens=True)
+            out = model.generate(
+                **inputs, max_new_tokens=512, do_sample=False,
+                pad_token_id=tok.pad_token_id)
+        text = tok.decode(out[0][in_len:], skip_special_tokens=True)
         code = harness.extract_code(text)
 
-        # dict(t) carries uses_file / fixed_stdin / fixed_file so the harness
-        # prepares exactly the inputs eval_heldout.py uses.
         task = dict(t)
         res = harness.SCORE[language](code, task)
         passed = bool(res.get("ran") and res.get("output") == t["expected"])
@@ -266,15 +303,26 @@ def evaluate(language, data_budget, model_name, out_dir):
             "raw_output": res.get("output", ""),
             "compiler_stderr": res.get("compiler_stderr", ""),
         })
+        if idx % 10 == 0 or idx == len(TASKS):
+            ok_so_far = sum(1 for r in results if r["pass"])
+            print("    eval %s: %d/%d done (%d passed)" % (
+                language, idx, len(TASKS), ok_so_far))
 
     ok = sum(1 for r in results if r["pass"])
+    silent = sum(1 for r in results if r["silent_wrong"])
     payload = {"language": language, "budget": data_budget, "model": model_name,
-               "passed": ok, "total": len(TASKS), "results": results}
+               "passed": ok, "silent_wrong": silent, "total": len(TASKS),
+               "results": results}
     path = os.path.join(out_dir, "results_qlora_%d_%s.json" % (data_budget, language))
     with open(path, "w") as f:
         json.dump(payload, f, indent=2)
+
+    del model, base
+    gc.collect()
+    torch.cuda.empty_cache()
     return {"language": language, "heldout_passed": ok,
-            "heldout_total": len(TASKS), "eval_file": path}
+            "silent_wrong": silent, "heldout_total": len(TASKS),
+            "eval_file": path}
 
 
 # --------------------------------------------------------------- reporting
@@ -292,7 +340,8 @@ def report(rows, data_budget, model_name):
         k = r.get("heldout_passed", 0)
         n = r.get("heldout_total", 0) or 1
         lo, hi = wilson(k, n)
-        silent = sum(1 for x in r.get("results", []) if x.get("silent_wrong"))
+        silent = r.get("silent_wrong",
+                       sum(1 for x in r.get("results", []) if x.get("silent_wrong")))
         print("%-8s %8d %9.1f%% %10.1f%% - %5.1f%% %8d %8d" % (
             LANG_LABEL[r["language"]], r.get("examples", 0),
             100.0 * k / n, 100.0 * lo, 100.0 * hi, silent, n))
@@ -334,7 +383,8 @@ def run(args):
         print("    %s: %d/%d" % (lang, ev["heldout_passed"], ev["heldout_total"]))
 
     report(rows, args.data_budget, model_name)
-    summary_path = os.path.join(args.out_dir, "summary_qlora_%d.json" % args.data_budget)
+    summary_path = os.path.join(out_dir if False else args.out_dir,
+                                "summary_qlora_%d.json" % args.data_budget)
     with open(summary_path, "w") as f:
         json.dump(rows, f, indent=2)
     print("summary written: " + summary_path)

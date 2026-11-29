@@ -1,0 +1,410 @@
+{
+  "language": "aic",
+  "budget": 200,
+  "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "passed": 18,
+  "silent_wrong": 5,
+  "total": 50,
+  "results": [
+    {
+      "task_id": 101,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "5050\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 102,
+      "pass": false,
+      "error_category": "none",
+      "silent_wrong": true,
+      "raw_output": "27\n13\n6\n19\n9\n4\n13\n6\n19\n9\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 103,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "355687428096000\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 104,
+      "pass": false,
+      "error_category": "none",
+      "silent_wrong": true,
+      "raw_output": "1\n \n1\n\n\n2\n \n1\n\n\n3\n \n1\n\n\n4\n \n2\n\n\n5\n \n2\n\n\n6\n \n2\n\n\n7\n \n2\n\n\n8\n \n2\n\n\n9\n \n3\n\n\n10\n \n3\n\n\n11\n \n3\n\n\n12\n \n3\n\n\n13\n \n3\n\n\n14\n \n3\n\n\n15\n \n3\n\n\n16\n \n4\n\n\n17\n \n4\n\n\n18\n \n4\n\n\n19\n \n4\n\n\n20\n \n4\n\n\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 105,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "3\n6\n9\n12\n15\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 106,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "21\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 107,
+      "pass": false,
+      "error_category": "PARSE",
+      "silent_wrong": false,
+      "raw_output": "",
+      "compiler_stderr": "[ERR] Native compilation failed:\n[ERR :code 101 :kind PARSE :msg UNEXPECTED_BRACKET :byte 148 ]"
+    },
+    {
+      "task_id": 108,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "650\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 109,
+      "pass": false,
+      "error_category": "PARSE",
+      "silent_wrong": false,
+      "raw_output": "",
+      "compiler_stderr": "[ERR] Native compilation failed:\n[ERR :code 102 :kind PARSE :msg UNCLOSED_BRACKET :byte 0 ]"
+    },
+    {
+      "task_id": 110,
+      "pass": false,
+      "error_category": "SEMANTIC",
+      "silent_wrong": false,
+      "raw_output": "",
+      "compiler_stderr": "[ERR] Native compilation failed:\nFUNC_COUNT 9\nMAIN_COUNT 1\nFUNC 0 math_abs params= 1 declared= 1\nFUNC 1 math_min params= 2 declared= 2\nFUNC 2 math_max params= 2 declared= 2\nFUNC 3 math_clamp params= 3 declared= 3\nFUNC 4 math_pow params= 2 declared= 5\nFUNC 5 math_gcd params= 2 declared= 5\nFUNC 6 math_lcm params= 2 declared= 3\nFUNC 7 math_sqrt params= 1 declared= 3\nFUNC 8 main params= 0 declared= 1\nMAIN_DECLARED 0\nSTMT_UNKNOWN(-1)= 0\nSTMT_CALL(0)= 1\nSTMT_DOT(.)= 0\nSTMT_ASSIGN(!)= 0\nSTMT_IF(?)= 0\nSTMT_WHILE(W)= 0\nSTMT_DO(D)= 0\nSTMT_RETURN(^)= 0\nSTMT_BYTEOP(@)= 0\nSTMT_BYTESET(@!)= 0\nSTMT_WORDOP(@@)= 0\nSTMT_WORDSET(@@!)= 0\nSTMT_WORDPTR(@@$)= 0\nSTMT_WORDPTRSET(@@$!)= 0\nSTMT_H= 0\nSTMT_L= 0\nSTMT_N= 0\nSTMT_V= 0\nSTMT_O= 0\nSTMT_Z= 0\nSTMT_R= 0\nSTMT_K= 0\nSTMT_X= 0\nSTMT_SECTIONDEF(section)= 0\nSTMT_A= 0\nSTMT_I= 0\nSTMT_F= 0\nSTMT_T= 0\n=== stage 6a: full-depth histogram (main + every function body, all nesting) ===\nALL_CALL_OR_UNKNOWN(no-fn-check)= 1\nALL_UNKNOWN(-1)= 0\nALL_DOT(.)= 1\nALL_ASSIGN(!)= 17\nALL_IF(?)= 12\nALL_WHILE(W)= 3\nALL_DO(D)= 19\nALL_RETURN(^)= 19\nALL_BYTEOP(@)= 0\nALL_BYTESET(@!)= 0\nALL_WORDOP(@@)= 0\nALL_WORDSET(@@!)= 0\nALL_WORDPTR(@@$)= 0\nALL_WORDPTRSET(@@$!)= 0\n=== stage 6b: read validation, main ===\nMAIN_READS_TOTAL= 0 RESOLVED= 0 UNRESOLVED= 0\n[ERR :code 202 :kind SEMANTIC :msg UNRESOLVED_READ :fn 8 :byte 1025 :len 8 ]\n=== stage 6b: read validation, functions ===\nFN_READS_TOTAL= 59 RESOLVED= 58 UNRESOLVED= 1"
+    },
+    {
+      "task_id": 111,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "45\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 112,
+      "pass": false,
+      "error_category": "none",
+      "silent_wrong": true,
+      "raw_output": "107\n114\n97\n109\n104\n99\n110\n101\n98\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 113,
+      "pass": false,
+      "error_category": "PARSE",
+      "silent_wrong": false,
+      "raw_output": "",
+      "compiler_stderr": "[ERR] Native compilation failed:\n[ERR :code 102 :kind PARSE :msg UNCLOSED_BRACKET :byte 0 ]"
+    },
+    {
+      "task_id": 114,
+      "pass": false,
+      "error_category": "SEMANTIC",
+      "silent_wrong": false,
+      "raw_output": "",
+      "compiler_stderr": "[ERR] Native compilation failed:\nFUNC_COUNT 12\nMAIN_COUNT 1\nFUNC 0 (complex-name) params= 1 declared= 4\nFUNC 1 vec_len params= 1 declared= 1\nFUNC 2 vec_cap params= 1 declared= 1\nFUNC 3 vec_get params= 2 declared= 4\nFUNC 4 vec_set params= 3 declared= 5\nFUNC 5 vec_push params= 2 declared= 8\nFUNC 6 vec_pop params= 1 declared= 5\nFUNC 7 (complex-name) params= 2 declared= 4\nFUNC 8 vec_set_ptr params= 3 declared= 5\nFUNC 9 vec_push_ptr params= 2 declared= 8\nFUNC 10 (complex-name) params= 1 declared= 5\nFUNC 11 main params= 0 declared= 5\nMAIN_DECLARED 0\nSTMT_UNKNOWN(-1)= 0\nSTMT_CALL(0)= 1\nSTMT_DOT(.)= 0\nSTMT_ASSIGN(!)= 0\nSTMT_IF(?)= 0\nSTMT_WHILE(W)= 0\nSTMT_DO(D)= 0\nSTMT_RETURN(^)= 0\nSTMT_BYTEOP(@)= 0\nSTMT_BYTESET(@!)= 0\nSTMT_WORDOP(@@)= 0\nSTMT_WORDSET(@@!)= 0\nSTMT_WORDPTR(@@$)= 0\nSTMT_WORDPTRSET(@@$!)= 0\nSTMT_H= 0\nSTMT_L= 0\nSTMT_N= 0\nSTMT_V= 0\nSTMT_O= 0\nSTMT_Z= 0\nSTMT_R= 0\nSTMT_K= 0\nSTMT_X= 0\nSTMT_SECTIONDEF(section)= 0\nSTMT_A= 0\nSTMT_I= 0\nSTMT_F= 0\nSTMT_T= 0\n=== stage 6a: full-depth histogram (main + every function body, all nesting) ===\nALL_CALL_OR_UNKNOWN(no-fn-check)= 1\nALL_UNKNOWN(-1)= 0\nALL_DOT(.)= 1\nALL_ASSIGN(!)= 36\nALL_IF(?)= 9\nALL_WHILE(W)= 0\nALL_DO(D)= 27\nALL_RETURN(^)= 17\nALL_BYTEOP(@)= 0\nALL_BYTESET(@!)= 0\nALL_WORDOP(@@)= 1\nALL_WORDSET(@@!)= 4\nALL_WORDPTR(@@$)= 0\nALL_WORDPTRSET(@@$!)= 2\n=== stage 6b: read validation, main ===\nMAIN_READS_TOTAL= 0 RESOLVED= 0 UNRESOLVED= 0\n[ERR :code 202 :kind SEMANTIC :msg UNRESOLVED_READ :fn 11 :byte 2135 :len 8 ]\n[ERR :code 202 :kind SEMANTIC :msg UNRESOLVED_READ :fn 11 :byte 2209 :len 7 ]\n=== stage 6b: read validation, functions ===\nFN_READS_TOTAL= 114 RESOLVED= 112 UNRESOLVED= 2"
+    },
+    {
+      "task_id": 115,
+      "pass": false,
+      "error_category": "CODEGEN",
+      "silent_wrong": false,
+      "raw_output": "",
+      "compiler_stderr": "[ERR] Native compilation failed:\nFUNC_COUNT 12\nMAIN_COUNT 1\nFUNC 0 str_len params= 1 declared= 1\nFUNC 1 str_char_at params= 2 declared= 3\nFUNC 2 str_eq params= 2 declared= 6\nFUNC 3 str_cmp params= 2 declared= 9\nFUNC 4 (complex-name) params= 2 declared= 8\nFUNC 5 str_find params= 2 declared= 5\nFUNC 6 str_starts_with params= 2 declared= 6\nFUNC 7 str_ends_with params= 2 declared= 7\nFUNC 8 (complex-name) params= 1 declared= 1\nFUNC 9 str_to_int params= 1 declared= 1\nFUNC 10 (complex-name) params= 0 declared= 1\nFUNC 11 main params= 0 declared= 5\nMAIN_DECLARED 0\nSTMT_UNKNOWN(-1)= 0\nSTMT_CALL(0)= 1\nSTMT_DOT(.)= 0\nSTMT_ASSIGN(!)= 0\nSTMT_IF(?)= 0\nSTMT_WHILE(W)= 0\nSTMT_DO(D)= 0\nSTMT_RETURN(^)= 0\nSTMT_BYTEOP(@)= 0\nSTMT_BYTESET(@!)= 0\nSTMT_WORDOP(@@)= 0\nSTMT_WORDSET(@@!)= 0\nSTMT_WORDPTR(@@$)= 0\nSTMT_WORDPTRSET(@@$!)= 0\nSTMT_H= 0\nSTMT_L= 0\nSTMT_N= 0\nSTMT_V= 0\nSTMT_O= 0\nSTMT_Z= 0\nSTMT_R= 0\nSTMT_K= 0\nSTMT_X= 0\nSTMT_SECTIONDEF(section)= 0\nSTMT_A= 0\nSTMT_I= 0\nSTMT_F= 0\nSTMT_T= 0\n=== stage 6a: full-depth histogram (main + every function body, all nesting) ===\nALL_CALL_OR_UNKNOWN(no-fn-check)= 2\nALL_UNKNOWN(-1)= 0\nALL_DOT(.)= 1\nALL_ASSIGN(!)= 43\nALL_IF(?)= 11\nALL_WHILE(W)= 5\nALL_DO(D)= 30\nALL_RETURN(^)= 16\nALL_BYTEOP(@)= 0\nALL_BYTESET(@!)= 4\nALL_WORDOP(@@)= 0\nALL_WORDSET(@@!)= 0\nALL_WORDPTR(@@$)= 0\nALL_WORDPTRSET(@@$!)= 0\n=== stage 6b: read validation, main ===\nMAIN_READS_TOTAL= 0 RESOLVED= 0 UNRESOLVED= 0\n=== stage 6b: read validation, functions ===\nFN_READS_TOTAL= 113 RESOLVED= 113 UNRESOLVED= 0\n[ERR :code 401 :kind CODEGEN :msg UNSUPPORTED_STATEMENT]"
+    },
+    {
+      "task_id": 116,
+      "pass": false,
+      "error_category": "CODEGEN",
+      "silent_wrong": false,
+      "raw_output": "",
+      "compiler_stderr": "[ERR] Native compilation failed:\nFUNC_COUNT 1\nMAIN_COUNT 1\nFUNC 0 main params= 0 declared= 6\nMAIN_DECLARED 0\nSTMT_UNKNOWN(-1)= 0\nSTMT_CALL(0)= 1\nSTMT_DOT(.)= 0\nSTMT_ASSIGN(!)= 0\nSTMT_IF(?)= 0\nSTMT_WHILE(W)= 0\nSTMT_DO(D)= 0\nSTMT_RETURN(^)= 0\nSTMT_BYTEOP(@)= 0\nSTMT_BYTESET(@!)= 0\nSTMT_WORDOP(@@)= 0\nSTMT_WORDSET(@@!)= 0\nSTMT_WORDPTR(@@$)= 0\nSTMT_WORDPTRSET(@@$!)= 0\nSTMT_H= 0\nSTMT_L= 0\nSTMT_N= 0\nSTMT_V= 0\nSTMT_O= 0\nSTMT_Z= 0\nSTMT_R= 0\nSTMT_K= 0\nSTMT_X= 0\nSTMT_SECTIONDEF(section)= 0\nSTMT_A= 0\nSTMT_I= 0\nSTMT_F= 0\nSTMT_T= 0\n=== stage 6a: full-depth histogram (main + every function body, all nesting) ===\nALL_CALL_OR_UNKNOWN(no-fn-check)= 1\nALL_UNKNOWN(-1)= 1\nALL_DOT(.)= 2\nALL_ASSIGN(!)= 5\nALL_IF(?)= 0\nALL_WHILE(W)= 1\nALL_DO(D)= 4\nALL_RETURN(^)= 0\nALL_BYTEOP(@)= 0\nALL_BYTESET(@!)= 7\nALL_WORDOP(@@)= 0\nALL_WORDSET(@@!)= 0\nALL_WORDPTR(@@$)= 0\nALL_WORDPTRSET(@@$!)= 0\n=== stage 6b: read validation, main ===\nMAIN_READS_TOTAL= 0 RESOLVED= 0 UNRESOLVED= 0\n=== stage 6b: read validation, functions ===\nFN_READS_TOTAL= 26 RESOLVED= 26 UNRESOLVED= 0\n[ERR :code 401 :kind CODEGEN :msg UNSUPPORTED_STATEMENT]"
+    },
+    {
+      "task_id": 117,
+      "pass": false,
+      "error_category": "PARSE",
+      "silent_wrong": false,
+      "raw_output": "",
+      "compiler_stderr": "[ERR] Native compilation failed:\n[ERR :code 102 :kind PARSE :msg UNCLOSED_BRACKET :byte 11 ]"
+    },
+    {
+      "task_id": 118,
+      "pass": false,
+      "error_category": "none",
+      "silent_wrong": true,
+      "raw_output": "3\n97\n1\n100\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 119,
+      "pass": false,
+      "error_category": "CODEGEN",
+      "silent_wrong": false,
+      "raw_output": "",
+      "compiler_stderr": "[ERR] Native compilation failed:\nFUNC_COUNT 12\nMAIN_COUNT 1\nFUNC 0 str_len params= 1 declared= 1\nFUNC 1 str_char_at params= 2 declared= 3\nFUNC 2 str_eq params= 2 declared= 6\nFUNC 3 str_cmp params= 2 declared= 9\nFUNC 4 (complex-name) params= 2 declared= 8\nFUNC 5 str_find params= 2 declared= 5\nFUNC 6 str_starts_with params= 2 declared= 6\nFUNC 7 str_ends_with params= 2 declared= 7\nFUNC 8 (complex-name) params= 1 declared= 1\nFUNC 9 str_to_int params= 1 declared= 1\nFUNC 10 (complex-name) params= 0 declared= 1\nFUNC 11 main params= 0 declared= 6\nMAIN_DECLARED 0\nSTMT_UNKNOWN(-1)= 0\nSTMT_CALL(0)= 1\nSTMT_DOT(.)= 0\nSTMT_ASSIGN(!)= 0\nSTMT_IF(?)= 0\nSTMT_WHILE(W)= 0\nSTMT_DO(D)= 0\nSTMT_RETURN(^)= 0\nSTMT_BYTEOP(@)= 0\nSTMT_BYTESET(@!)= 0\nSTMT_WORDOP(@@)= 0\nSTMT_WORDSET(@@!)= 0\nSTMT_WORDPTR(@@$)= 0\nSTMT_WORDPTRSET(@@$!)= 0\nSTMT_H= 0\nSTMT_L= 0\nSTMT_N= 0\nSTMT_V= 0\nSTMT_O= 0\nSTMT_Z= 0\nSTMT_R= 0\nSTMT_K= 0\nSTMT_X= 0\nSTMT_SECTIONDEF(section)= 0\nSTMT_A= 0\nSTMT_I= 0\nSTMT_F= 0\nSTMT_T= 0\n=== stage 6a: full-depth histogram (main + every function body, all nesting) ===\nALL_CALL_OR_UNKNOWN(no-fn-check)= 3\nALL_UNKNOWN(-1)= 0\nALL_DOT(.)= 1\nALL_ASSIGN(!)= 44\nALL_IF(?)= 11\nALL_WHILE(W)= 5\nALL_DO(D)= 29\nALL_RETURN(^)= 16\nALL_BYTEOP(@)= 0\nALL_BYTESET(@!)= 4\nALL_WORDOP(@@)= 0\nALL_WORDSET(@@!)= 0\nALL_WORDPTR(@@$)= 0\nALL_WORDPTRSET(@@$!)= 0\n=== stage 6b: read validation, main ===\nMAIN_READS_TOTAL= 0 RESOLVED= 0 UNRESOLVED= 0\n=== stage 6b: read validation, functions ===\nFN_READS_TOTAL= 114 RESOLVED= 114 UNRESOLVED= 0\n[ERR :code 401 :kind CODEGEN :msg UNSUPPORTED_STATEMENT]\n[ERR :code 401 :kind CODEGEN :msg UNSUPPORTED_STATEMENT]"
+    },
+    {
+      "task_id": 120,
+      "pass": false,
+      "error_category": "none",
+      "silent_wrong": true,
+      "raw_output": "\u0001\u0004\u0007\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 121,
+      "pass": false,
+      "error_category": "RUNTIME",
+      "silent_wrong": false,
+      "raw_output": "",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 122,
+      "pass": false,
+      "error_category": "RUNTIME",
+      "silent_wrong": false,
+      "raw_output": "",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 123,
+      "pass": false,
+      "error_category": "CODEGEN",
+      "silent_wrong": false,
+      "raw_output": "",
+      "compiler_stderr": "[ERR] Native compilation failed:\nFUNC_COUNT 12\nMAIN_COUNT 1\nFUNC 0 str_len params= 1 declared= 1\nFUNC 1 str_char_at params= 2 declared= 3\nFUNC 2 str_eq params= 2 declared= 6\nFUNC 3 str_cmp params= 2 declared= 9\nFUNC 4 (complex-name) params= 2 declared= 8\nFUNC 5 str_find params= 2 declared= 5\nFUNC 6 str_starts_with params= 2 declared= 6\nFUNC 7 str_ends_with params= 2 declared= 7\nFUNC 8 (complex-name) params= 1 declared= 1\nFUNC 9 str_to_int params= 1 declared= 1\nFUNC 10 (complex-name) params= 0 declared= 1\nFUNC 11 main params= 0 declared= 1\nMAIN_DECLARED 0\nSTMT_UNKNOWN(-1)= 0\nSTMT_CALL(0)= 1\nSTMT_DOT(.)= 0\nSTMT_ASSIGN(!)= 0\nSTMT_IF(?)= 0\nSTMT_WHILE(W)= 0\nSTMT_DO(D)= 0\nSTMT_RETURN(^)= 0\nSTMT_BYTEOP(@)= 0\nSTMT_BYTESET(@!)= 0\nSTMT_WORDOP(@@)= 0\nSTMT_WORDSET(@@!)= 0\nSTMT_WORDPTR(@@$)= 0\nSTMT_WORDPTRSET(@@$!)= 0\nSTMT_H= 0\nSTMT_L= 0\nSTMT_N= 0\nSTMT_V= 0\nSTMT_O= 0\nSTMT_Z= 0\nSTMT_R= 0\nSTMT_K= 0\nSTMT_X= 0\nSTMT_SECTIONDEF(section)= 0\nSTMT_A= 0\nSTMT_I= 0\nSTMT_F= 0\nSTMT_T= 0\n=== stage 6a: full-depth histogram (main + every function body, all nesting) ===\nALL_CALL_OR_UNKNOWN(no-fn-check)= 1\nALL_UNKNOWN(-1)= 0\nALL_DOT(.)= 1\nALL_ASSIGN(!)= 40\nALL_IF(?)= 10\nALL_WHILE(W)= 5\nALL_DO(D)= 29\nALL_RETURN(^)= 16\nALL_BYTEOP(@)= 0\nALL_BYTESET(@!)= 8\nALL_WORDOP(@@)= 0\nALL_WORDSET(@@!)= 0\nALL_WORDPTR(@@$)= 0\nALL_WORDPTRSET(@@$!)= 0\n=== stage 6b: read validation, main ===\nMAIN_READS_TOTAL= 0 RESOLVED= 0 UNRESOLVED= 0\n=== stage 6b: read validation, functions ===\nFN_READS_TOTAL= 109 RESOLVED= 109 UNRESOLVED= 0\n[ERR :code 402 :kind CODEGEN :msg UNRESOLVED_EXPR_SYMBOL]"
+    },
+    {
+      "task_id": 124,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "heldout\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 125,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "10\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 126,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "111\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 127,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "31\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 128,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "2187\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 129,
+      "pass": false,
+      "error_category": "SEMANTIC",
+      "silent_wrong": false,
+      "raw_output": "",
+      "compiler_stderr": "[ERR] Native compilation failed:\nFUNC_COUNT 9\nMAIN_COUNT 1\nFUNC 0 math_abs params= 1 declared= 1\nFUNC 1 math_min params= 2 declared= 2\nFUNC 2 math_max params= 2 declared= 2\nFUNC 3 math_clamp params= 3 declared= 3\nFUNC 4 math_pow params= 2 declared= 5\nFUNC 5 math_gcd params= 2 declared= 5\nFUNC 6 math_lcm params= 2 declared= 3\nFUNC 7 math_sqrt params= 1 declared= 3\nFUNC 8 main params= 0 declared= 1\nMAIN_DECLARED 0\nSTMT_UNKNOWN(-1)= 0\nSTMT_CALL(0)= 1\nSTMT_DOT(.)= 0\nSTMT_ASSIGN(!)= 0\nSTMT_IF(?)= 0\nSTMT_WHILE(W)= 0\nSTMT_DO(D)= 0\nSTMT_RETURN(^)= 0\nSTMT_BYTEOP(@)= 0\nSTMT_BYTESET(@!)= 0\nSTMT_WORDOP(@@)= 0\nSTMT_WORDSET(@@!)= 0\nSTMT_WORDPTR(@@$)= 0\nSTMT_WORDPTRSET(@@$!)= 0\nSTMT_H= 0\nSTMT_L= 0\nSTMT_N= 0\nSTMT_V= 0\nSTMT_O= 0\nSTMT_Z= 0\nSTMT_R= 0\nSTMT_K= 0\nSTMT_X= 0\nSTMT_SECTIONDEF(section)= 0\nSTMT_A= 0\nSTMT_I= 0\nSTMT_F= 0\nSTMT_T= 0\n=== stage 6a: full-depth histogram (main + every function body, all nesting) ===\nALL_CALL_OR_UNKNOWN(no-fn-check)= 1\nALL_UNKNOWN(-1)= 0\nALL_DOT(.)= 1\nALL_ASSIGN(!)= 17\nALL_IF(?)= 12\nALL_WHILE(W)= 3\nALL_DO(D)= 19\nALL_RETURN(^)= 19\nALL_BYTEOP(@)= 0\nALL_BYTESET(@!)= 0\nALL_WORDOP(@@)= 0\nALL_WORDSET(@@!)= 0\nALL_WORDPTR(@@$)= 0\nALL_WORDPTRSET(@@$!)= 0\n=== stage 6b: read validation, main ===\nMAIN_READS_TOTAL= 0 RESOLVED= 0 UNRESOLVED= 0\n[ERR :code 202 :kind SEMANTIC :msg UNRESOLVED_READ :fn 8 :byte 1020 :len 10 ]\n=== stage 6b: read validation, functions ===\nFN_READS_TOTAL= 59 RESOLVED= 58 UNRESOLVED= 1"
+    },
+    {
+      "task_id": 130,
+      "pass": false,
+      "error_category": "RUNTIME",
+      "silent_wrong": false,
+      "raw_output": "[ERR :code 502 :kind RUNTIME :msg DIVISION_BY_ZERO]\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 131,
+      "pass": false,
+      "error_category": "RUNTIME",
+      "silent_wrong": false,
+      "raw_output": "[ERR :code 501 :kind RUNTIME :msg IO_OR_ALLOC_FAILED]\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 132,
+      "pass": false,
+      "error_category": "CODEGEN",
+      "silent_wrong": false,
+      "raw_output": "",
+      "compiler_stderr": "[ERR] Native compilation failed:\nFUNC_COUNT 12\nMAIN_COUNT 1\nFUNC 0 str_len params= 1 declared= 1\nFUNC 1 str_char_at params= 2 declared= 3\nFUNC 2 str_eq params= 2 declared= 6\nFUNC 3 str_cmp params= 2 declared= 9\nFUNC 4 (complex-name) params= 2 declared= 8\nFUNC 5 str_find params= 2 declared= 5\nFUNC 6 str_starts_with params= 2 declared= 6\nFUNC 7 str_ends_with params= 2 declared= 7\nFUNC 8 (complex-name) params= 1 declared= 1\nFUNC 9 str_to_int params= 1 declared= 1\nFUNC 10 (complex-name) params= 0 declared= 1\nFUNC 11 main params= 0 declared= 3\nMAIN_DECLARED 0\nSTMT_UNKNOWN(-1)= 0\nSTMT_CALL(0)= 1\nSTMT_DOT(.)= 0\nSTMT_ASSIGN(!)= 0\nSTMT_IF(?)= 0\nSTMT_WHILE(W)= 0\nSTMT_DO(D)= 0\nSTMT_RETURN(^)= 0\nSTMT_BYTEOP(@)= 0\nSTMT_BYTESET(@!)= 0\nSTMT_WORDOP(@@)= 0\nSTMT_WORDSET(@@!)= 0\nSTMT_WORDPTR(@@$)= 0\nSTMT_WORDPTRSET(@@$!)= 0\nSTMT_H= 0\nSTMT_L= 0\nSTMT_N= 0\nSTMT_V= 0\nSTMT_O= 0\nSTMT_Z= 0\nSTMT_R= 0\nSTMT_K= 0\nSTMT_X= 0\nSTMT_SECTIONDEF(section)= 0\nSTMT_A= 0\nSTMT_I= 0\nSTMT_F= 0\nSTMT_T= 0\n=== stage 6a: full-depth histogram (main + every function body, all nesting) ===\nALL_CALL_OR_UNKNOWN(no-fn-check)= 1\nALL_UNKNOWN(-1)= 0\nALL_DOT(.)= 1\nALL_ASSIGN(!)= 42\nALL_IF(?)= 10\nALL_WHILE(W)= 5\nALL_DO(D)= 29\nALL_RETURN(^)= 16\nALL_BYTEOP(@)= 0\nALL_BYTESET(@!)= 4\nALL_WORDOP(@@)= 0\nALL_WORDSET(@@!)= 0\nALL_WORDPTR(@@$)= 0\nALL_WORDPTRSET(@@$!)= 0\n=== stage 6b: read validation, main ===\nMAIN_READS_TOTAL= 0 RESOLVED= 0 UNRESOLVED= 0\n=== stage 6b: read validation, functions ===\nFN_READS_TOTAL= 107 RESOLVED= 107 UNRESOLVED= 0\n[ERR :code 402 :kind CODEGEN :msg UNRESOLVED_EXPR_SYMBOL]"
+    },
+    {
+      "task_id": 133,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "3456\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 134,
+      "pass": false,
+      "error_category": "CODEGEN",
+      "silent_wrong": false,
+      "raw_output": "",
+      "compiler_stderr": "[ERR] Native compilation failed:\nFUNC_COUNT 12\nMAIN_COUNT 1\nFUNC 0 str_len params= 1 declared= 1\nFUNC 1 str_char_at params= 2 declared= 3\nFUNC 2 str_eq params= 2 declared= 6\nFUNC 3 str_cmp params= 2 declared= 9\nFUNC 4 (complex-name) params= 2 declared= 8\nFUNC 5 str_find params= 2 declared= 5\nFUNC 6 str_starts_with params= 2 declared= 6\nFUNC 7 str_ends_with params= 2 declared= 7\nFUNC 8 (complex-name) params= 1 declared= 1\nFUNC 9 str_to_int params= 1 declared= 1\nFUNC 10 (complex-name) params= 0 declared= 1\nFUNC 11 main params= 0 declared= 2\nMAIN_DECLARED 0\nSTMT_UNKNOWN(-1)= 0\nSTMT_CALL(0)= 1\nSTMT_DOT(.)= 0\nSTMT_ASSIGN(!)= 0\nSTMT_IF(?)= 0\nSTMT_WHILE(W)= 0\nSTMT_DO(D)= 0\nSTMT_RETURN(^)= 0\nSTMT_BYTEOP(@)= 0\nSTMT_BYTESET(@!)= 0\nSTMT_WORDOP(@@)= 0\nSTMT_WORDSET(@@!)= 0\nSTMT_WORDPTR(@@$)= 0\nSTMT_WORDPTRSET(@@$!)= 0\nSTMT_H= 0\nSTMT_L= 0\nSTMT_N= 0\nSTMT_V= 0\nSTMT_O= 0\nSTMT_Z= 0\nSTMT_R= 0\nSTMT_K= 0\nSTMT_X= 0\nSTMT_SECTIONDEF(section)= 0\nSTMT_A= 0\nSTMT_I= 0\nSTMT_F= 0\nSTMT_T= 0\n=== stage 6a: full-depth histogram (main + every function body, all nesting) ===\nALL_CALL_OR_UNKNOWN(no-fn-check)= 1\nALL_UNKNOWN(-1)= 0\nALL_DOT(.)= 1\nALL_ASSIGN(!)= 41\nALL_IF(?)= 10\nALL_WHILE(W)= 5\nALL_DO(D)= 29\nALL_RETURN(^)= 16\nALL_BYTEOP(@)= 0\nALL_BYTESET(@!)= 4\nALL_WORDOP(@@)= 0\nALL_WORDSET(@@!)= 0\nALL_WORDPTR(@@$)= 0\nALL_WORDPTRSET(@@$!)= 0\n=== stage 6b: read validation, main ===\nMAIN_READS_TOTAL= 0 RESOLVED= 0 UNRESOLVED= 0\n=== stage 6b: read validation, functions ===\nFN_READS_TOTAL= 106 RESOLVED= 106 UNRESOLVED= 0\n[ERR :code 402 :kind CODEGEN :msg UNRESOLVED_EXPR_SYMBOL]"
+    },
+    {
+      "task_id": 135,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "18\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 136,
+      "pass": false,
+      "error_category": "SEMANTIC",
+      "silent_wrong": false,
+      "raw_output": "",
+      "compiler_stderr": "[ERR] Native compilation failed:\nFUNC_COUNT 9\nMAIN_COUNT 1\nFUNC 0 math_abs params= 1 declared= 1\nFUNC 1 math_min params= 2 declared= 2\nFUNC 2 math_max params= 2 declared= 2\nFUNC 3 math_clamp params= 3 declared= 3\nFUNC 4 math_pow params= 2 declared= 5\nFUNC 5 math_gcd params= 2 declared= 5\nFUNC 6 math_lcm params= 2 declared= 3\nFUNC 7 math_sqrt params= 1 declared= 3\nFUNC 8 main params= 0 declared= 1\nMAIN_DECLARED 0\nSTMT_UNKNOWN(-1)= 0\nSTMT_CALL(0)= 1\nSTMT_DOT(.)= 0\nSTMT_ASSIGN(!)= 0\nSTMT_IF(?)= 0\nSTMT_WHILE(W)= 0\nSTMT_DO(D)= 0\nSTMT_RETURN(^)= 0\nSTMT_BYTEOP(@)= 0\nSTMT_BYTESET(@!)= 0\nSTMT_WORDOP(@@)= 0\nSTMT_WORDSET(@@!)= 0\nSTMT_WORDPTR(@@$)= 0\nSTMT_WORDPTRSET(@@$!)= 0\nSTMT_H= 0\nSTMT_L= 0\nSTMT_N= 0\nSTMT_V= 0\nSTMT_O= 0\nSTMT_Z= 0\nSTMT_R= 0\nSTMT_K= 0\nSTMT_X= 0\nSTMT_SECTIONDEF(section)= 0\nSTMT_A= 0\nSTMT_I= 0\nSTMT_F= 0\nSTMT_T= 0\n=== stage 6a: full-depth histogram (main + every function body, all nesting) ===\nALL_CALL_OR_UNKNOWN(no-fn-check)= 1\nALL_UNKNOWN(-1)= 0\nALL_DOT(.)= 1\nALL_ASSIGN(!)= 17\nALL_IF(?)= 12\nALL_WHILE(W)= 3\nALL_DO(D)= 19\nALL_RETURN(^)= 19\nALL_BYTEOP(@)= 0\nALL_BYTESET(@!)= 0\nALL_WORDOP(@@)= 0\nALL_WORDSET(@@!)= 0\nALL_WORDPTR(@@$)= 0\nALL_WORDPTRSET(@@$!)= 0\n=== stage 6b: read validation, main ===\nMAIN_READS_TOTAL= 0 RESOLVED= 0 UNRESOLVED= 0\n[ERR :code 202 :kind SEMANTIC :msg UNRESOLVED_READ :fn 8 :byte 1025 :len 8 ]\n=== stage 6b: read validation, functions ===\nFN_READS_TOTAL= 59 RESOLVED= 58 UNRESOLVED= 1"
+    },
+    {
+      "task_id": 137,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "25\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 138,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "heldout benchmark payload\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 139,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "15\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 140,
+      "pass": false,
+      "error_category": "CODEGEN",
+      "silent_wrong": false,
+      "raw_output": "",
+      "compiler_stderr": "[ERR] Native compilation failed:\nFUNC_COUNT 12\nMAIN_COUNT 1\nFUNC 0 str_len params= 1 declared= 1\nFUNC 1 str_char_at params= 2 declared= 3\nFUNC 2 str_eq params= 2 declared= 6\nFUNC 3 str_cmp params= 2 declared= 9\nFUNC 4 (complex-name) params= 2 declared= 8\nFUNC 5 str_find params= 2 declared= 5\nFUNC 6 str_starts_with params= 2 declared= 6\nFUNC 7 str_ends_with params= 2 declared= 7\nFUNC 8 (complex-name) params= 1 declared= 1\nFUNC 9 str_to_int params= 1 declared= 1\nFUNC 10 (complex-name) params= 0 declared= 1\nFUNC 11 main params= 0 declared= 3\nMAIN_DECLARED 0\nSTMT_UNKNOWN(-1)= 0\nSTMT_CALL(0)= 1\nSTMT_DOT(.)= 0\nSTMT_ASSIGN(!)= 0\nSTMT_IF(?)= 0\nSTMT_WHILE(W)= 0\nSTMT_DO(D)= 0\nSTMT_RETURN(^)= 0\nSTMT_BYTEOP(@)= 0\nSTMT_BYTESET(@!)= 0\nSTMT_WORDOP(@@)= 0\nSTMT_WORDSET(@@!)= 0\nSTMT_WORDPTR(@@$)= 0\nSTMT_WORDPTRSET(@@$!)= 0\nSTMT_H= 0\nSTMT_L= 0\nSTMT_N= 0\nSTMT_V= 0\nSTMT_O= 0\nSTMT_Z= 0\nSTMT_R= 0\nSTMT_K= 0\nSTMT_X= 0\nSTMT_SECTIONDEF(section)= 0\nSTMT_A= 0\nSTMT_I= 0\nSTMT_F= 0\nSTMT_T= 0\n=== stage 6a: full-depth histogram (main + every function body, all nesting) ===\nALL_CALL_OR_UNKNOWN(no-fn-check)= 1\nALL_UNKNOWN(-1)= 0\nALL_DOT(.)= 1\nALL_ASSIGN(!)= 42\nALL_IF(?)= 10\nALL_WHILE(W)= 5\nALL_DO(D)= 29\nALL_RETURN(^)= 16\nALL_BYTEOP(@)= 0\nALL_BYTESET(@!)= 4\nALL_WORDOP(@@)= 0\nALL_WORDSET(@@!)= 0\nALL_WORDPTR(@@$)= 0\nALL_WORDPTRSET(@@$!)= 0\n=== stage 6b: read validation, main ===\nMAIN_READS_TOTAL= 0 RESOLVED= 0 UNRESOLVED= 0\n=== stage 6b: read validation, functions ===\nFN_READS_TOTAL= 107 RESOLVED= 107 UNRESOLVED= 0\n[ERR :code 402 :kind CODEGEN :msg UNRESOLVED_EXPR_SYMBOL]"
+    },
+    {
+      "task_id": 141,
+      "pass": false,
+      "error_category": "CODEGEN",
+      "silent_wrong": false,
+      "raw_output": "",
+      "compiler_stderr": "[ERR] Native compilation failed:\nFUNC_COUNT 12\nMAIN_COUNT 1\nFUNC 0 str_len params= 1 declared= 1\nFUNC 1 str_char_at params= 2 declared= 3\nFUNC 2 str_eq params= 2 declared= 6\nFUNC 3 str_cmp params= 2 declared= 9\nFUNC 4 (complex-name) params= 2 declared= 8\nFUNC 5 str_find params= 2 declared= 5\nFUNC 6 str_starts_with params= 2 declared= 6\nFUNC 7 str_ends_with params= 2 declared= 7\nFUNC 8 (complex-name) params= 1 declared= 1\nFUNC 9 str_to_int params= 1 declared= 1\nFUNC 10 (complex-name) params= 0 declared= 1\nFUNC 11 main params= 0 declared= 2\nMAIN_DECLARED 0\nSTMT_UNKNOWN(-1)= 0\nSTMT_CALL(0)= 1\nSTMT_DOT(.)= 0\nSTMT_ASSIGN(!)= 0\nSTMT_IF(?)= 0\nSTMT_WHILE(W)= 0\nSTMT_DO(D)= 0\nSTMT_RETURN(^)= 0\nSTMT_BYTEOP(@)= 0\nSTMT_BYTESET(@!)= 0\nSTMT_WORDOP(@@)= 0\nSTMT_WORDSET(@@!)= 0\nSTMT_WORDPTR(@@$)= 0\nSTMT_WORDPTRSET(@@$!)= 0\nSTMT_H= 0\nSTMT_L= 0\nSTMT_N= 0\nSTMT_V= 0\nSTMT_O= 0\nSTMT_Z= 0\nSTMT_R= 0\nSTMT_K= 0\nSTMT_X= 0\nSTMT_SECTIONDEF(section)= 0\nSTMT_A= 0\nSTMT_I= 0\nSTMT_F= 0\nSTMT_T= 0\n=== stage 6a: full-depth histogram (main + every function body, all nesting) ===\nALL_CALL_OR_UNKNOWN(no-fn-check)= 1\nALL_UNKNOWN(-1)= 0\nALL_DOT(.)= 1\nALL_ASSIGN(!)= 41\nALL_IF(?)= 10\nALL_WHILE(W)= 5\nALL_DO(D)= 29\nALL_RETURN(^)= 16\nALL_BYTEOP(@)= 0\nALL_BYTESET(@!)= 4\nALL_WORDOP(@@)= 0\nALL_WORDSET(@@!)= 0\nALL_WORDPTR(@@$)= 0\nALL_WORDPTRSET(@@$!)= 0\n=== stage 6b: read validation, main ===\nMAIN_READS_TOTAL= 0 RESOLVED= 0 UNRESOLVED= 0\n=== stage 6b: read validation, functions ===\nFN_READS_TOTAL= 106 RESOLVED= 106 UNRESOLVED= 0\n[ERR :code 402 :kind CODEGEN :msg UNRESOLVED_EXPR_SYMBOL]\n[ERR :code 402 :kind CODEGEN :msg UNRESOLVED_EXPR_SYMBOL]"
+    },
+    {
+      "task_id": 142,
+      "pass": false,
+      "error_category": "CODEGEN",
+      "silent_wrong": false,
+      "raw_output": "",
+      "compiler_stderr": "[warn] native aic.elf failed (rc=-11); using Python host codegen\n[ERR] Host compilation failed: Imported file 'lib/alloc.aic' not found"
+    },
+    {
+      "task_id": 143,
+      "pass": false,
+      "error_category": "CODEGEN",
+      "silent_wrong": false,
+      "raw_output": "",
+      "compiler_stderr": "[ERR] Native compilation failed:\nFUNC_COUNT 12\nMAIN_COUNT 1\nFUNC 0 str_len params= 1 declared= 1\nFUNC 1 str_char_at params= 2 declared= 3\nFUNC 2 str_eq params= 2 declared= 6\nFUNC 3 str_cmp params= 2 declared= 9\nFUNC 4 (complex-name) params= 2 declared= 8\nFUNC 5 str_find params= 2 declared= 5\nFUNC 6 str_starts_with params= 2 declared= 6\nFUNC 7 str_ends_with params= 2 declared= 7\nFUNC 8 (complex-name) params= 1 declared= 1\nFUNC 9 str_to_int params= 1 declared= 1\nFUNC 10 (complex-name) params= 0 declared= 1\nFUNC 11 main params= 0 declared= 3\nMAIN_DECLARED 0\nSTMT_UNKNOWN(-1)= 0\nSTMT_CALL(0)= 1\nSTMT_DOT(.)= 0\nSTMT_ASSIGN(!)= 0\nSTMT_IF(?)= 0\nSTMT_WHILE(W)= 0\nSTMT_DO(D)= 0\nSTMT_RETURN(^)= 0\nSTMT_BYTEOP(@)= 0\nSTMT_BYTESET(@!)= 0\nSTMT_WORDOP(@@)= 0\nSTMT_WORDSET(@@!)= 0\nSTMT_WORDPTR(@@$)= 0\nSTMT_WORDPTRSET(@@$!)= 0\nSTMT_H= 0\nSTMT_L= 0\nSTMT_N= 0\nSTMT_V= 0\nSTMT_O= 0\nSTMT_Z= 0\nSTMT_R= 0\nSTMT_K= 0\nSTMT_X= 0\nSTMT_SECTIONDEF(section)= 0\nSTMT_A= 0\nSTMT_I= 0\nSTMT_F= 0\nSTMT_T= 0\n=== stage 6a: full-depth histogram (main + every function body, all nesting) ===\nALL_CALL_OR_UNKNOWN(no-fn-check)= 1\nALL_UNKNOWN(-1)= 0\nALL_DOT(.)= 2\nALL_ASSIGN(!)= 42\nALL_IF(?)= 10\nALL_WHILE(W)= 5\nALL_DO(D)= 29\nALL_RETURN(^)= 16\nALL_BYTEOP(@)= 0\nALL_BYTESET(@!)= 6\nALL_WORDOP(@@)= 0\nALL_WORDSET(@@!)= 0\nALL_WORDPTR(@@$)= 0\nALL_WORDPTRSET(@@$!)= 0\n=== stage 6b: read validation, main ===\nMAIN_READS_TOTAL= 0 RESOLVED= 0 UNRESOLVED= 0\n=== stage 6b: read validation, functions ===\nFN_READS_TOTAL= 110 RESOLVED= 110 UNRESOLVED= 0\n[ERR :code 402 :kind CODEGEN :msg UNRESOLVED_EXPR_SYMBOL]"
+    },
+    {
+      "task_id": 144,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "3\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 145,
+      "pass": false,
+      "error_category": "RUNTIME",
+      "silent_wrong": false,
+      "raw_output": "",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 146,
+      "pass": false,
+      "error_category": "CODEGEN",
+      "silent_wrong": false,
+      "raw_output": "",
+      "compiler_stderr": "[ERR] Native compilation failed:\nFUNC_COUNT 60\nMAIN_COUNT 1\nFUNC 0 str_len params= 1 declared= 1\nFUNC 1 str_char_at params= 2 declared= 3\nFUNC 2 str_eq params= 2 declared= 6\nFUNC 3 str_cmp params= 2 declared= 9\nFUNC 4 (complex-name) params= 2 declared= 8\nFUNC 5 str_find params= 2 declared= 5\nFUNC 6 str_starts_with params= 2 declared= 6\nFUNC 7 str_ends_with params= 2 declared= 7\nFUNC 8 (complex-name) params= 1 declared= 1\nFUNC 9 str_to_int params= 1 declared= 1\nFUNC 10 (complex-name) params= 0 declared= 1\nFUNC 11 (complex-name) params= 1 declared= 4\nFUNC 12 vec_len params= 1 declared= 1\nFUNC 13 vec_cap params= 1 declared= 1\nFUNC 14 vec_get params= 2 declared= 4\nFUNC 15 vec_set params= 3 declared= 5\nFUNC 16 vec_push params= 2 declared= 8\nFUNC 17 vec_pop params= 1 declared= 5\nFUNC 18 (complex-name) params= 2 declared= 4\nFUNC 19 vec_set_ptr params= 3 declared= 5\nFUNC 20 vec_push_ptr params= 2 declared= 8\nFUNC 21 (complex-name) params= 1 declared= 5\nFUNC 22 hash_str params= 1 declared= 5\nFUNC 23 (complex-name) params= 1 declared= 6\nFUNC 24 map_len params= 1 declared= 1\nFUNC 25 map_get params= 2 declared= 12\nFUNC 26 map_contains params= 2 declared= 10\nFUNC 27 map_set params= 3 declared= 20\nFUNC 28 (complex-name) params= 1 declared= 7\nFUNC 29 (complex-name) params= 1 declared= 8\nFUNC 30 (complex-name) params= 2 declared= 12\nFUNC 31 map_set_ptr params= 3 declared= 20\nFUNC 32 (complex-name) params= 0 declared= 1\nFUNC 33 (complex-name) params= 1 declared= 2\nFUNC 34 (complex-name) params= 1 declared= 2\nFUNC 35 (complex-name) params= 1 declared= 2\nFUNC 36 (complex-name) params= 0 declared= 2\nFUNC 37 (complex-name) params= 0 declared= 2\nFUNC 38 json_tag params= 1 declared= 1\nFUNC 39 json_get_int params= 1 declared= 1\nFUNC 40 json_get_bool params= 1 declared= 1\nFUNC 41 (complex-name) params= 1 declared= 1\nFUNC 42 json_arr_push params= 2 declared= 3\nFUNC 43 (complex-name) params= 2 declared= 3\nFUNC 44 json_arr_len params= 1 declared= 2\nFUNC 45 json_obj_set params= 3 declared= 4\nFUNC 46 (complex-name) params= 2 declared= 3\nFUNC 47 json_obj_contains params= 2 declared= 3\nFUNC 48 json_skip_ws params= 1 declared= 6\nFUNC 49 json_peek params= 1 declared= 4\nFUNC 50 json_next params= 1 declared= 5\nFUNC 51 (complex-name) params= 1 declared= 13\nFUNC 52 (complex-name) params= 1 declared= 7\nFUNC 53 (complex-name) params= 1 declared= 2\nFUNC 54 (complex-name) params= 1 declared= 6\nFUNC 55 (complex-name) params= 1 declared= 8\nFUNC 56 (complex-name) params= 1 declared= 3\nFUNC 57 (complex-name) params= 1 declared= 3\nFUNC 58 (complex-name) params= 1 declared= 22\nFUNC 59 main params= 0 declared= 4\nMAIN_DECLARED 0\nSTMT_UNKNOWN(-1)= 0\nSTMT_CALL(0)= 1\nSTMT_DOT(.)= 0\nSTMT_ASSIGN(!)= 0\nSTMT_IF(?)= 0\nSTMT_WHILE(W)= 0\nSTMT_DO(D)= 0\nSTMT_RETURN(^)= 0\nSTMT_BYTEOP(@)= 0\nSTMT_BYTESET(@!)= 0\nSTMT_WORDOP(@@)= 0\nSTMT_WORDSET(@@!)= 0\nSTMT_WORDPTR(@@$)= 0\nSTMT_WORDPTRSET(@@$!)= 0\nSTMT_H= 0\nSTMT_L= 0\nSTMT_N= 0\nSTMT_V= 0\nSTMT_O= 0\nSTMT_Z= 0\nSTMT_R= 0\nSTMT_K= 0\nSTMT_X= 0\nSTMT_SECTIONDEF(section)= 0\nSTMT_A= 0\nSTMT_I= 0\nSTMT_F= 0\nSTMT_T= 0\n=== stage 6a: full-depth histogram (main + every function body, all nesting) ===\nALL_CALL_OR_UNKNOWN(no-fn-check)= 33\nALL_UNKNOWN(-1)= 0\nALL_DOT(.)= 1\nALL_ASSIGN(!)= 293\nALL_IF(?)= 68\nALL_WHILE(W)= 18\nALL_DO(D)= 176\nALL_RETURN(^)= 88\nALL_BYTEOP(@)= 0\nALL_BYTESET(@!)= 7\nALL_WORDOP(@@)= 0\nALL_WORDSET(@@!)= 7\nALL_WORDPTR(@@$)= 0\nALL_WORDPTRSET(@@$!)= 9\n=== stage 6b: read validation, main ===\nMAIN_READS_TOTAL= 0 RESOLVED= 0 UNRESOLVED= 0\n=== stage 6b: read validation, functions ===\nFN_READS_TOTAL= 671 RESOLVED= 671 UNRESOLVED= 0\n[ERR :code 401 :kind CODEGEN :msg UNSUPPORTED_STATEMENT]\n[ERR :code 402 :kind CODEGEN :msg UNRESOLVED_EXPR_SYMBOL]\n[ERR :code 402 :kind CODEGEN :msg UNRESOLVED_EXPR_SYMBOL]"
+    },
+    {
+      "task_id": 147,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "205\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 148,
+      "pass": false,
+      "error_category": "CODEGEN",
+      "silent_wrong": false,
+      "raw_output": "",
+      "compiler_stderr": "[ERR] Native compilation failed:\nFUNC_COUNT 12\nMAIN_COUNT 1\nFUNC 0 str_len params= 1 declared= 1\nFUNC 1 str_char_at params= 2 declared= 3\nFUNC 2 str_eq params= 2 declared= 6\nFUNC 3 str_cmp params= 2 declared= 9\nFUNC 4 (complex-name) params= 2 declared= 8\nFUNC 5 str_find params= 2 declared= 5\nFUNC 6 str_starts_with params= 2 declared= 6\nFUNC 7 str_ends_with params= 2 declared= 7\nFUNC 8 (complex-name) params= 1 declared= 1\nFUNC 9 str_to_int params= 1 declared= 1\nFUNC 10 (complex-name) params= 0 declared= 1\nFUNC 11 main params= 0 declared= 3\nMAIN_DECLARED 0\nSTMT_UNKNOWN(-1)= 0\nSTMT_CALL(0)= 1\nSTMT_DOT(.)= 0\nSTMT_ASSIGN(!)= 0\nSTMT_IF(?)= 0\nSTMT_WHILE(W)= 0\nSTMT_DO(D)= 0\nSTMT_RETURN(^)= 0\nSTMT_BYTEOP(@)= 0\nSTMT_BYTESET(@!)= 0\nSTMT_WORDOP(@@)= 0\nSTMT_WORDSET(@@!)= 0\nSTMT_WORDPTR(@@$)= 0\nSTMT_WORDPTRSET(@@$!)= 0\nSTMT_H= 0\nSTMT_L= 0\nSTMT_N= 0\nSTMT_V= 0\nSTMT_O= 0\nSTMT_Z= 0\nSTMT_R= 0\nSTMT_K= 0\nSTMT_X= 0\nSTMT_SECTIONDEF(section)= 0\nSTMT_A= 0\nSTMT_I= 0\nSTMT_F= 0\nSTMT_T= 0\n=== stage 6a: full-depth histogram (main + every function body, all nesting) ===\nALL_CALL_OR_UNKNOWN(no-fn-check)= 1\nALL_UNKNOWN(-1)= 0\nALL_DOT(.)= 1\nALL_ASSIGN(!)= 42\nALL_IF(?)= 10\nALL_WHILE(W)= 5\nALL_DO(D)= 29\nALL_RETURN(^)= 16\nALL_BYTEOP(@)= 0\nALL_BYTESET(@!)= 5\nALL_WORDOP(@@)= 0\nALL_WORDSET(@@!)= 0\nALL_WORDPTR(@@$)= 0\nALL_WORDPTRSET(@@$!)= 0\n=== stage 6b: read validation, main ===\nMAIN_READS_TOTAL= 0 RESOLVED= 0 UNRESOLVED= 0\n=== stage 6b: read validation, functions ===\nFN_READS_TOTAL= 108 RESOLVED= 108 UNRESOLVED= 0\n[ERR :code 402 :kind CODEGEN :msg UNRESOLVED_EXPR_SYMBOL]"
+    },
+    {
+      "task_id": 149,
+      "pass": false,
+      "error_category": "CODEGEN",
+      "silent_wrong": false,
+      "raw_output": "",
+      "compiler_stderr": "[ERR] Native compilation failed:\nFUNC_COUNT 12\nMAIN_COUNT 1\nFUNC 0 str_len params= 1 declared= 1\nFUNC 1 str_char_at params= 2 declared= 3\nFUNC 2 str_eq params= 2 declared= 6\nFUNC 3 str_cmp params= 2 declared= 9\nFUNC 4 (complex-name) params= 2 declared= 8\nFUNC 5 str_find params= 2 declared= 5\nFUNC 6 str_starts_with params= 2 declared= 6\nFUNC 7 str_ends_with params= 2 declared= 7\nFUNC 8 (complex-name) params= 1 declared= 1\nFUNC 9 str_to_int params= 1 declared= 1\nFUNC 10 (complex-name) params= 0 declared= 1\nFUNC 11 main params= 0 declared= 5\nMAIN_DECLARED 0\nSTMT_UNKNOWN(-1)= 0\nSTMT_CALL(0)= 1\nSTMT_DOT(.)= 0\nSTMT_ASSIGN(!)= 0\nSTMT_IF(?)= 0\nSTMT_WHILE(W)= 0\nSTMT_DO(D)= 0\nSTMT_RETURN(^)= 0\nSTMT_BYTEOP(@)= 0\nSTMT_BYTESET(@!)= 0\nSTMT_WORDOP(@@)= 0\nSTMT_WORDSET(@@!)= 0\nSTMT_WORDPTR(@@$)= 0\nSTMT_WORDPTRSET(@@$!)= 0\nSTMT_H= 0\nSTMT_L= 0\nSTMT_N= 0\nSTMT_V= 0\nSTMT_O= 0\nSTMT_Z= 0\nSTMT_R= 0\nSTMT_K= 0\nSTMT_X= 0\nSTMT_SECTIONDEF(section)= 0\nSTMT_A= 0\nSTMT_I= 0\nSTMT_F= 0\nSTMT_T= 0\n=== stage 6a: full-depth histogram (main + every function body, all nesting) ===\nALL_CALL_OR_UNKNOWN(no-fn-check)= 1\nALL_UNKNOWN(-1)= 0\nALL_DOT(.)= 1\nALL_ASSIGN(!)= 44\nALL_IF(?)= 10\nALL_WHILE(W)= 5\nALL_DO(D)= 30\nALL_RETURN(^)= 16\nALL_BYTEOP(@)= 0\nALL_BYTESET(@!)= 10\nALL_WORDOP(@@)= 0\nALL_WORDSET(@@!)= 0\nALL_WORDPTR(@@$)= 0\nALL_WORDPTRSET(@@$!)= 0\n=== stage 6b: read validation, main ===\nMAIN_READS_TOTAL= 0 RESOLVED= 0 UNRESOLVED= 0\n=== stage 6b: read validation, functions ===\nFN_READS_TOTAL= 117 RESOLVED= 117 UNRESOLVED= 0\n[ERR :code 402 :kind CODEGEN :msg UNRESOLVED_EXPR_SYMBOL]"
+    },
+    {
+      "task_id": 150,
+      "pass": false,
+      "error_category": "CODEGEN",
+      "silent_wrong": false,
+      "raw_output": "",
+      "compiler_stderr": "[ERR] Native compilation failed:\nFUNC_COUNT 12\nMAIN_COUNT 1\nFUNC 0 str_len params= 1 declared= 1\nFUNC 1 str_char_at params= 2 declared= 3\nFUNC 2 str_eq params= 2 declared= 6\nFUNC 3 str_cmp params= 2 declared= 9\nFUNC 4 (complex-name) params= 2 declared= 8\nFUNC 5 str_find params= 2 declared= 5\nFUNC 6 str_starts_with params= 2 declared= 6\nFUNC 7 str_ends_with params= 2 declared= 7\nFUNC 8 (complex-name) params= 1 declared= 1\nFUNC 9 str_to_int params= 1 declared= 1\nFUNC 10 (complex-name) params= 0 declared= 1\nFUNC 11 main params= 0 declared= 4\nMAIN_DECLARED 0\nSTMT_UNKNOWN(-1)= 0\nSTMT_CALL(0)= 1\nSTMT_DOT(.)= 0\nSTMT_ASSIGN(!)= 0\nSTMT_IF(?)= 0\nSTMT_WHILE(W)= 0\nSTMT_DO(D)= 0\nSTMT_RETURN(^)= 0\nSTMT_BYTEOP(@)= 0\nSTMT_BYTESET(@!)= 0\nSTMT_WORDOP(@@)= 0\nSTMT_WORDSET(@@!)= 0\nSTMT_WORDPTR(@@$)= 0\nSTMT_WORDPTRSET(@@$!)= 0\nSTMT_H= 0\nSTMT_L= 0\nSTMT_N= 0\nSTMT_V= 0\nSTMT_O= 0\nSTMT_Z= 0\nSTMT_R= 0\nSTMT_K= 0\nSTMT_X= 0\nSTMT_SECTIONDEF(section)= 0\nSTMT_A= 0\nSTMT_I= 0\nSTMT_F= 0\nSTMT_T= 0\n=== stage 6a: full-depth histogram (main + every function body, all nesting) ===\nALL_CALL_OR_UNKNOWN(no-fn-check)= 1\nALL_UNKNOWN(-1)= 0\nALL_DOT(.)= 1\nALL_ASSIGN(!)= 43\nALL_IF(?)= 10\nALL_WHILE(W)= 5\nALL_DO(D)= 29\nALL_RETURN(^)= 16\nALL_BYTEOP(@)= 0\nALL_BYTESET(@!)= 4\nALL_WORDOP(@@)= 0\nALL_WORDSET(@@!)= 0\nALL_WORDPTR(@@$)= 0\nALL_WORDPTRSET(@@$!)= 0\n=== stage 6b: read validation, main ===\nMAIN_READS_TOTAL= 0 RESOLVED= 0 UNRESOLVED= 0\n=== stage 6b: read validation, functions ===\nFN_READS_TOTAL= 109 RESOLVED= 109 UNRESOLVED= 0\n[ERR :code 402 :kind CODEGEN :msg UNRESOLVED_EXPR_SYMBOL]"
+    }
+  ]
+}

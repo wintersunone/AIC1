@@ -1,0 +1,410 @@
+{
+  "language": "python",
+  "budget": 100,
+  "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "passed": 40,
+  "silent_wrong": 7,
+  "total": 50,
+  "results": [
+    {
+      "task_id": 101,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "5050\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 102,
+      "pass": false,
+      "error_category": "none",
+      "silent_wrong": true,
+      "raw_output": "27\n82\n41\n124\n62\n31\n94\n47\n142\n71\n214\n107\n322\n161\n484\n242\n121\n364\n182\n91\n274\n137\n412\n206\n103\n310\n155\n466\n233\n700\n350\n175\n526\n263\n790\n395\n1186\n593\n1780\n890\n445\n1336\n668\n334\n167\n502\n251\n754\n377\n1132\n566\n283\n850\n425\n1276\n638\n319\n958\n479\n1438\n719\n2158\n1079\n3238\n1619\n4858\n2429\n7288\n3644\n1822\n911\n2734\n1367\n4102\n2051\n6154\n3077\n9232\n4616\n2308\n1154\n577\n1732\n866\n433\n1300\n650\n325\n976\n488\n244\n122\n61\n184\n92\n46\n23\n70\n35\n106\n53\n160\n80\n40\n20\n10\n5\n16\n8\n4\n2\n1\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 103,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "355687428096000\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 104,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "1 1\n2 4\n3 9\n4 16\n5 25\n6 36\n7 49\n8 64\n9 81\n10 100\n11 121\n12 144\n13 169\n14 196\n15 225\n16 256\n17 289\n18 324\n19 361\n20 400\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 105,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "3\n6\n9\n12\n15\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 106,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "21\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 107,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "1\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 108,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "650\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 109,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "2\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 110,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "1048576\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 111,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "45\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 112,
+      "pass": false,
+      "error_category": "none",
+      "silent_wrong": true,
+      "raw_output": "bencengram\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 113,
+      "pass": false,
+      "error_category": "none",
+      "silent_wrong": true,
+      "raw_output": "5\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 114,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "9\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 115,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "1\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 116,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "1 2 5 7 9\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 117,
+      "pass": false,
+      "error_category": "none",
+      "silent_wrong": true,
+      "raw_output": "FizzBuzz\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 118,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "3a3b3c1d\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 119,
+      "pass": false,
+      "error_category": "RUNTIME",
+      "silent_wrong": false,
+      "raw_output": "",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 120,
+      "pass": false,
+      "error_category": "none",
+      "silent_wrong": true,
+      "raw_output": "\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 121,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "12\n34\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 122,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "40 6\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 123,
+      "pass": false,
+      "error_category": "none",
+      "silent_wrong": true,
+      "raw_output": "AIC\u0000\u0000\u0000\u0000\u0000\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 124,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "heldout\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 125,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "10\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 126,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "111\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 127,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "31\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 128,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "2187\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 129,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "100\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 130,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "84\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 131,
+      "pass": false,
+      "error_category": "RUNTIME",
+      "silent_wrong": false,
+      "raw_output": "",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 132,
+      "pass": false,
+      "error_category": "none",
+      "silent_wrong": true,
+      "raw_output": "heldoutc\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 133,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "3456\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 134,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "-128\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 135,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "18\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 136,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "6\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 137,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "25\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 138,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "heldout benchmark payload\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 139,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "15\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 140,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "126\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 141,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "7\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 142,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "48\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 143,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "9\n15\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 144,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "3\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 145,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "4\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 146,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "12\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 147,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "205\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 148,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "8000\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 149,
+      "pass": true,
+      "error_category": "none",
+      "silent_wrong": false,
+      "raw_output": "108\n",
+      "compiler_stderr": ""
+    },
+    {
+      "task_id": 150,
+      "pass": false,
+      "error_category": "RUNTIME",
+      "silent_wrong": false,
+      "raw_output": "",
+      "compiler_stderr": ""
+    }
+  ]
+}
